@@ -17,6 +17,8 @@ This code is built for the Raspberry Pi on Raspbian Lite (Jesse)
 
   `sudo apt-get upgrade`
 
+  `sudo apt-get install bridge-utils`
+
 **Wireless AP for uploading recordings**
 
 References:
