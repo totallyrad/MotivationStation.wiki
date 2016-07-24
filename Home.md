@@ -38,11 +38,16 @@ setup dhcp
 
 and add the following:
 
-`  subnet 10.10.0.0 netmask 255.255.255.0 {`
-  `range 10.10.0.25 10.10.0.50;`
-  `option domain-name-servers 8.8.4.4;`
-  `option routers 10.10.0.1;`
-  `interface wlan0;`
+  `subnet 10.10.0.0 netmask 255.255.255.0 {  `
+
+  `range 10.10.0.25 10.10.0.50;  `
+
+  `option domain-name-servers 8.8.4.4;  `
+
+  `option routers 10.10.0.1;  `
+
+  `interface wlan0;  `
+
   `}`
 
 **setup hostapd**
