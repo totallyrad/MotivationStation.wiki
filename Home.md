@@ -58,49 +58,49 @@ Special Edimax Steps
 
 I am using Edimax Nano USB EW-7811Un (RTL8188CUS chipset) wifi dongle so the following sets are only needed if you use this Chipset. Other dongles that support AP mode should work without this step.
 
-`  wget http://www.daveconroy.com/wp3/wp-content/uploads/2013/07/hostapd.zip`
-  `unzip hostapd.zip `
-  `sudo mv /usr/sbin/hostapd /usr/sbin/hostapd.bak`
-  `sudo mv hostapd /usr/sbin/hostapd.edimax `
-  `sudo ln -sf /usr/sbin/hostapd.edimax /usr/sbin/hostapd `
-  `sudo chown root.root /usr/sbin/hostapd `
-  `sudo chmod 755 /usr/sbin/hostapd`
+  `wget http://www.daveconroy.com/wp3/wp-content/uploads/2013/07/hostapd.zip  `
+  `unzip hostapd.zip  `
+  `sudo mv /usr/sbin/hostapd /usr/sbin/hostapd.bak  `
+  `sudo mv hostapd /usr/sbin/hostapd.edimax  `
+  `sudo ln -sf /usr/sbin/hostapd.edimax /usr/sbin/hostapd  `
+  `sudo chown root.root /usr/sbin/hostapd  `
+  `sudo chmod 755 /usr/sbin/hostapd  `
  
  IF USING EDIMAX USE: 
   
-`  sudo nano /etc/hostapd/hostapd.conf`
+  `sudo nano /etc/hostapd/hostapd.conf  `
   
-  `interface=wlan0`
-  `driver=rtl871xdrv`
-  `bridge=br0`
-  `ssid=INSERT NAME OF AP HERE`
-  `channel=1`
-  `wmm_enabled=0`
-  `wpa=1`
-  `wpa_passphrase=CHANGE THIS PASSWORD`
-  `wpa_key_mgmt=WPA-PSK`
-  `wpa_pairwise=TKIP`
-  `rsn_pairwise=CCMP`
-  `auth_algs=1`
-  `macaddr_acl=0`
+  `interface=wlan0  `
+  `driver=rtl871xdrv  `
+  `bridge=br0  `
+  `ssid=INSERT NAME OF AP HERE  `
+  `channel=1  `
+  `wmm_enabled=0  `
+  `wpa=1  `
+  `wpa_passphrase=CHANGE THIS PASSWORD  `
+  `wpa_key_mgmt=WPA-PSK  `
+  `wpa_pairwise=TKIP  `
+  `rsn_pairwise=CCMP  `
+  `auth_algs=1  `
+  `macaddr_acl=0  `
   
 IF NOT USE:
 
-`  interface=wlan0`
-  `driver=nl80211`
-  `ssid=INSERT NAME OF AP HERE`
-  `hw_mode=g`
-  `channel=11`
-  `wpa=1`
-  `wpa_passphrase=CHANGE THIS PASSWORD`
-  `wpa_key_mgmt=WPA-PSK`
-  `wpa_pairwise=TKIP CCMP`
-  `wpa_ptk_rekey=600`
-  `macaddr_acl=0`
+  `interface=wlan0  `
+  `driver=nl80211  `
+  `ssid=INSERT NAME OF AP HERE  `
+  `hw_mode=g  `
+  `channel=11  `
+  `wpa=1  `
+  `wpa_passphrase=CHANGE THIS PASSWORD  `
+  `wpa_key_mgmt=WPA-PSK  `
+  `wpa_pairwise=TKIP CCMP  `
+  `wpa_ptk_rekey=600  `
+  `macaddr_acl=0  `
   
 **setup interfaces**
 
-`  sudo nano /etc/network/interfaces`
+  `sudo nano /etc/network/interfaces`
   
   `#looopback adapter`
   `auto lo`
