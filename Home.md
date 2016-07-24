@@ -132,24 +132,36 @@ IF NOT USE:
   
 **setup interfaces**
 
-  `sudo nano /etc/network/interfaces`
+  `sudo nano /etc/network/interfaces  `
   
-  `#looopback adapter`
-  `auto lo`
-  `iface lo inet loopback`
-  `#wired adapter`
-  `iface eth0 inet dhcp`
-  `#wlan`
-  `allow-hotplug wlan0`
-  `iface wlan0 inet static`
-  `address 10.10.0.1`
-  `netmask 255.255.255.0`
+  `#looopback adapter  `
+
+  `auto lo  `
+
+  `iface lo inet loopback  `
+
+  `#wired adapter  `
+
+  `iface eth0 inet dhcp  `
+
+  `#wlan  `
+
+  `allow-hotplug wlan0  `
+
+  `iface wlan0 inet static  `
+
+  `address 10.10.0.1  `
+
+  `netmask 255.255.255.0  `
+
   
 **Test for errors**
 
-`  sudo ifconfig wlan0 10.10.0.1`
-  `sudo /etc/init.d/isc-dhcp-server restart`
-  `sudo hostapd -d /etc/hostapd/hostapd.conf`
+  `sudo ifconfig wlan0 10.10.0.1 `
+
+  `sudo /etc/init.d/isc-dhcp-server restart `
+
+  `sudo hostapd -d /etc/hostapd/hostapd.conf `
   
 Make wireless AP persistent
 
@@ -157,19 +169,24 @@ Make wireless AP persistent
   
 and add the following:
   
-`  auto wlan0`
-  `iface wlan0 inet static`
-  `address 10.10.0.1`
-  `netmask 255.255.255.0`
+  `auto wlan0  `
+
+  `iface wlan0 inet static  `
+
+  `address 10.10.0.1  `
+
+  `netmask 255.255.255.0  `
 
 Then
   
-`  sudo nano /etc/rc.local  `
+  `sudo nano /etc/rc.local  `
 
 and add the following:
 
-`  hostapd -B /etc/hostapd/hostapd.conf`
-  `iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE`
+  `hostapd -B /etc/hostapd/hostapd.conf  `
+
+  `iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE  `
+
 
 Then
 
@@ -181,7 +198,7 @@ And add the following:
 
 *Installing MotivationStation on Pi
 
-`  sudo apt-get install alsa-utils mpg321 python-dev python-rpi.gpio`
+ `sudo apt-get install alsa-utils mpg321 python-dev python-rpi.gpio`
 
 We specify "/home/pi/Motivation" in the code, this can be changed if you would like, but to use in it's default setting:
 
